@@ -1,0 +1,364 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: #0f172a;
+    color: white;
+    padding: 16px 24px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 26px;
+}
+
+header p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+#map {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+}
+.bus-marker {
+    background: #16a34a;
+    color: white;
+    border: 2px solid white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    box-shadow: 0 2px 8px #00000040;
+}
+
+.bus-marker-delayed {
+    background: #d97706;
+}
+
+#tracking-status {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #4ade80;
+}
+
+.search-container {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+#bus-number,
+#route-select {
+    padding: 10px 12px;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    background: #1e293b;
+    color: white;
+    font-size: 14px;
+}
+
+#bus-number {
+    width: 220px;
+}
+
+#search-btn {
+    padding: 10px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#search-btn:hover {
+    background: #1d4ed8;
+}
+
+#route-select {
+    flex: 1;
+    min-width: 0;
+    max-width: 100%;
+}
+
+#search-status {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+.arrivals-container {
+    min-width: 240px;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.arrival-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.arrival-number {
+    background: #2563eb;
+    color: white;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-weight: bold;
+    min-width: 36px;
+    text-align: center;
+}
+
+.arrival-details {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 11px;
+}
+
+.arrival-details small {
+    color: #64748b;
+}
+
+.arrival-eta {
+    color: #15803d;
+    font-weight: bold;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+#journey-planner {
+    background: #f8fafc;
+    padding: 12px 24px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+#journey-planner h3 {
+    margin: 0 0 12px;
+    color: #0f172a;
+    font-size: 16px;
+}
+
+.journey-search {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.journey-search input {
+    flex: 1;
+    min-width: 180px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+#journey-search-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#journey-search-btn:hover {
+    background: #1d4ed8;
+}
+
+#journey-status {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+#journey-results {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    max-height: 220px;
+}
+
+#journey-results:not(:empty) {
+    margin-top: 12px;
+}
+
+.journey-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px;
+    min-width: 300px;
+    flex-shrink: 0;
+}
+
+.journey-bus-number {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.journey-card h4 {
+    margin: 8px 0;
+    font-size: 14px;
+    color: #0f172a;
+}
+
+.journey-card p {
+    font-size: 12px;
+    color: #64748b;
+    margin: 6px 0;
+}
+
+.journey-timings {
+    display: flex;
+    justify-content: space-between;
+    background: #f1f5f9;
+    padding: 10px;
+    border-radius: 6px;
+    margin: 10px 0;
+    gap: 12px;
+}
+
+.journey-timings div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.journey-timings small {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.journey-timings strong {
+    font-size: 16px;
+    color: #0f172a;
+}
+
+.journey-timings div:first-child strong {
+    color: #16a34a;
+}
+
+.journey-card > small {
+    color: #64748b;
+    font-size: 11px;
+}
+.track-bus-btn {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 9px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.track-bus-btn:hover {
+    background: #1d4ed8;
+}
+
+.track-bus-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.bus-marker-tracked {
+    background: #7c3aed;
+    border: 3px solid white;
+    box-shadow: 0 0 0 5px #7c3aed40;
+    font-size: 14px;
+}
+
+#journey-results {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+/* ==========================================
+   Bus Stop Autocomplete
+   ========================================== */
+
+.autocomplete-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 180px;
+}
+
+.autocomplete-wrapper input {
+    width: 100%;
+}
+
+.stop-suggestions {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px #00000020;
+    max-height: 240px;
+    overflow-y: auto;
+    z-index: 2000;
+}
+
+.stop-suggestions[hidden] {
+    display: none;
+}
+
+.stop-suggestion {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-bottom: 1px solid #e2e8f0;
+    background: white;
+    text-align: left;
+    cursor: pointer;
+    font-size: 13px;
+    color: #0f172a;
+}
+
+.stop-suggestion:hover,
+.stop-suggestion:focus {
+    background: #eff6ff;
+}
+
+.stop-suggestion small {
+    display: block;
+    margin-top: 4px;
+    color: #64748b;
+}
+
+#journey-planner {
+    position: relative;
+    z-index: 1001;
+}

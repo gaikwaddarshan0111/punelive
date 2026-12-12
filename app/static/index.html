@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PuneLive | Bus Tracking</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet"
+          href="/static/style.css">
+
+</head>
+
+<body>
+
+    <!-- Header and Bus Search -->
+
+    <header>
+
+        <h1>PuneLive</h1>
+
+        <p>Real-time PMPML Bus Tracking</p>
+
+        <div class="search-container">
+
+            <input
+                type="text"
+                id="bus-number"
+                placeholder="Enter bus number (e.g. 103)"
+                autocomplete="off"
+                aria-label="Bus number"
+            >
+
+            <button id="search-btn">
+                Search
+            </button>
+
+            <select id="route-select"
+                    aria-label="Route direction"
+                    disabled>
+
+                <option value="">
+                    Select route direction
+                </option>
+
+            </select>
+
+        </div>
+
+        <div id="search-status" role="status"></div>
+
+        <div id="tracking-status">
+            Connecting to live tracking...
+        </div>
+
+    </header>
+
+
+    <!-- Interactive Map -->
+
+    <div id="map"></div>
+
+
+    <!-- Journey Planner -->
+
+    <section id="journey-planner">
+
+        <h3>Plan Your Journey</h3>
+
+        <div class="journey-search">
+
+            <!-- Boarding Stop Autocomplete -->
+
+            <div class="autocomplete-wrapper">
+
+                <input
+                    type="text"
+                    id="journey-source"
+                    placeholder="Enter boarding stop"
+                    autocomplete="off"
+                    aria-label="Boarding stop"
+                >
+
+                <div
+                    id="source-suggestions"
+                    class="stop-suggestions"
+                    hidden
+                ></div>
+
+            </div>
+
+
+            <!-- Destination Stop Autocomplete -->
+
+            <div class="autocomplete-wrapper">
+
+                <input
+                    type="text"
+                    id="journey-destination"
+                    placeholder="Enter destination stop"
+                    autocomplete="off"
+                    aria-label="Destination stop"
+                >
+
+                <div
+                    id="destination-suggestions"
+                    class="stop-suggestions"
+                    hidden
+                ></div>
+
+            </div>
+
+
+            <!-- Journey Search Button -->
+
+            <button id="journey-search-btn">
+                Find Buses
+            </button>
+
+        </div>
+
+
+        <!-- Journey Search Status -->
+
+        <div id="journey-status" role="status"></div>
+
+
+        <!-- Journey Recommendation Cards -->
+
+        <div id="journey-results"></div>
+
+    </section>
+
+
+    <!-- JavaScript Dependencies -->
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>
