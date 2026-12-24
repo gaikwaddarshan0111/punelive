@@ -1,0 +1,284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#2563eb">
+
+    <title>PuneLive - Live Bus Tracking</title>
+
+    <link rel="stylesheet" href="/static/tracking.css">
+</head>
+
+<body>
+
+    <div class="tracking-app">
+
+        <!-- Header -->
+
+        <header class="app-header">
+
+            <a href="/" class="back-button"
+               aria-label="Back to home">
+                &#8592;
+            </a>
+
+            <div class="brand">
+                <h1>PuneLive</h1>
+                <span>Live Bus Tracking</span>
+            </div>
+
+            <button id="refresh-button"
+                    class="refresh-button"
+                    aria-label="Refresh tracking">
+                &#8635;
+            </button>
+
+        </header>
+
+        <!-- Loading State -->
+
+        <section id="loading-state" class="loading-state">
+            <div class="spinner"></div>
+            <p>Fetching live bus location...</p>
+        </section>
+
+        <!-- Error State -->
+
+        <section id="error-state" class="error-state" hidden>
+
+            <h2>Tracking unavailable</h2>
+
+            <p id="error-message">
+                Unable to fetch bus details.
+            </p>
+
+            <button id="retry-button">
+                Try Again
+            </button>
+
+        </section>
+
+        <!-- Main Tracking Content -->
+
+        <main id="tracking-content" hidden>
+
+            <!-- Bus Information -->
+
+            <section class="bus-card">
+
+                <div class="bus-heading">
+
+                    <div id="route-number"
+                         class="route-number">
+                        --
+                    </div>
+
+                    <div class="bus-information">
+
+                        <h2 id="route-name">
+                            Loading route...
+                        </h2>
+
+                        <p id="bus-id">--</p>
+
+                    </div>
+
+                </div>
+
+                <div class="gps-information">
+
+                    <span id="gps-status"
+                          class="gps-status">
+                        Connecting
+                    </span>
+
+                    <span id="last-updated">
+                        --
+                    </span>
+
+                </div>
+
+            </section>
+
+            <!-- Simulation Mode Warning -->
+
+            <section id="simulation-warning"
+                     class="simulation-warning"
+                     role="status"
+                     hidden>
+
+                <strong>Simulation Mode</strong>
+
+                <p>
+                    This bus is simulated for development and testing.
+                    It does not represent an actual PMPML bus.
+                </p>
+            </section>
+
+            <!-- Tracking Warning -->
+
+            <section id="tracking-warning"
+                     class="tracking-warning"
+                     role="status"
+                     hidden>
+            </section>
+
+            <!-- Next Stop -->
+
+            <section class="next-stop-card">
+
+                <span id="next-stop-label"
+                      class="section-label">
+                    Next Stop
+                </span>
+
+                <h2 id="next-stop-name">
+                    --
+                </h2>
+
+                <div class="next-stop-details">
+
+                    <div>
+                        <span class="detail-label">
+                            Distance
+                        </span>
+
+                        <strong id="next-stop-distance">
+                            --
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span class="detail-label">
+                            Estimated Arrival
+                        </span>
+
+                        <strong id="next-stop-eta">
+                            --
+                        </strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Journey Progress -->
+
+            <section class="progress-card">
+
+                <div class="section-heading">
+
+                    <h2>Journey Progress</h2>
+
+                    <strong id="progress-percentage">
+                        --
+                    </strong>
+
+                </div>
+
+                <div id="progress-track"
+                     class="progress-track"
+                     role="progressbar"
+                     aria-label="Journey progress"
+                     aria-valuemin="0"
+                     aria-valuemax="100">
+
+                    <div id="progress-fill"
+                         class="progress-fill">
+                    </div>
+
+                </div>
+
+                <div class="journey-statistics">
+
+                    <div>
+                        <span>Travelled</span>
+                        <strong id="distance-travelled">
+                            --
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Remaining</span>
+                        <strong id="distance-remaining">
+                            --
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Stops Crossed</span>
+                        <strong id="stops-crossed">
+                            --
+                        </strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Journey Timeline -->
+
+            <section class="timeline-card">
+
+                <div class="section-heading">
+
+                    <h2>Journey Timeline</h2>
+
+                    <span id="total-stops">
+                        --
+                    </span>
+
+                </div>
+
+                <div class="timeline-legend">
+
+                    <span>
+                        <i class="legend-dot crossed"></i>
+                        Crossed
+                    </span>
+
+                    <span>
+                        <i class="legend-dot current"></i>
+                        Current
+                    </span>
+
+                    <span>
+                        <i class="legend-dot upcoming"></i>
+                        Upcoming
+                    </span>
+
+                </div>
+
+                <div id="stop-timeline"
+                     class="stop-timeline">
+
+                    <!-- Stops rendered dynamically -->
+
+                </div>
+
+            </section>
+
+            <!-- Tracking Information -->
+
+            <footer class="tracking-footer">
+
+                <p>Powered by Darshan Gaikwad</p>
+
+
+                <p>Tracking refreshes every 30 seconds.</p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="/static/tracking.js?v=4" defer></script>
+
+</body>
+</html>

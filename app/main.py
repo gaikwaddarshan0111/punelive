@@ -1,4 +1,5 @@
 import asyncio
+import httpx
 from contextlib import asynccontextmanager, suppress
 from fastapi import FastAPI, HTTPException, Query
 from app.schemas.bus import BusPosition
@@ -16,16 +17,20 @@ from app.services.cache import (
     background_sync,
     refresh_cache,
     get_cached_bus,
-    get_cached_buses
+    get_cached_buses,
+    get_cache_health
 )
 
 from pathlib import Path
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
+from app.services.tracking import get_bus_tracking_details
+from app.config import GPS_MODE, is_simulator_enabled
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
 
+    # Load static GTFS data
     load_routes()
     load_stops()
     load_route_stops()
@@ -33,15 +38,31 @@ async def lifespan(app: FastAPI):
     load_route_shapes()
 
     # Load initial bus positions
-    await refresh_cache()
+    try:
+        await refresh_cache()
+
+        print("[STARTUP] GPS cache initialized successfully.")
+
+    except httpx.HTTPError as error:
+
+        print(
+            f"[STARTUP WARNING] GPS feed unavailable: {error}"
+        )
+
+        print(
+            "[STARTUP] Starting PuneLive in degraded mode."
+        )
 
     # start background synchronization
     task = asyncio.create_task(background_sync())
 
-    yield
+    try:
+        yield
 
-    # stop background synchronization
-    task.cancel()
+    finally:
+
+        # Stop background synchronization
+        task.cancel()
 
     with suppress(asyncio.CancelledError):
         await task
@@ -61,23 +82,72 @@ app.mount(
     name="static"
 )
 
+
+
 @app.get("/health")
 async def health():
+
+    cache_status = get_cache_health()
+
+    gps_available = cache_status["gps_provider_available"]
+    trip_available = cache_status["trip_provider_available"]
+
+    active_buses = (
+        cache_status["live_buses"]
+        + cache_status["delayed_buses"]
+    )
+
+    simulator_enabled = cache_status["simulator_enabled"]
+
+    if not gps_available or not trip_available:
+
+        service_status = "degraded"
+
+    elif active_buses == 0:
+
+        service_status = "no_live_data"
+
+    elif simulator_enabled:
+
+        service_status = "simulated"
+
+    else:
+
+        service_status = "healthy"
+
     return {
-        "status": "healthy",
+        "status": service_status,
         "service": "PuneLive API",
-        "cached_buses": len(get_cached_buses())
+        "application_available": True,
+        "active_buses": active_buses,
+        **cache_status
     }
+
+
 
 @app.get("/api/v1/buses/live")
 async def live_buses():
+
     buses = get_cached_buses()
+
+    simulator_enabled = is_simulator_enabled()
 
     return {
         "total": len(buses),
-        "source": "Reclaim City - PMPML",
+
+        "source": (
+            "PuneLive GPS Simulator"
+            if simulator_enabled
+            else "Reclaim City - PMPML"
+        ),
+
+        "gps_mode": GPS_MODE,
+
+        "simulated": simulator_enabled,
+
         "buses": buses
     }
+
 
 @app.get("/api/v1/buses/search")
 async def search_buses(number: str):
@@ -306,40 +376,104 @@ async def stop_arrivals(
         "arrivals": arrivals[:limit]
     }
 
+
 @app.get("/api/v1/journeys/recommend")
 async def journey_recommendations(
-    source: str,
-    destination: str,
+    source: str | None = None,
+    destination: str | None = None,
+    source_stop_id: str | None = None,
+    destination_stop_id: str | None = None,
     limit: int = Query(default=10, ge=1, le=100)
 ):
 
-    source = source.strip()
-    destination = destination.strip()
+    # Normalize input parameters
 
-    if len(source) < 2 or len(destination) < 2:
-        raise HTTPException(
-            status_code=400,
-            detail="Enter valid source and destination"
+    source = (source or "").strip()
+    destination = (destination or "").strip()
+
+    source_stop_id = (source_stop_id or "").strip()
+    destination_stop_id = (destination_stop_id or "").strip()
+
+    # Exact stop ID-based search
+
+    if source_stop_id or destination_stop_id:
+
+        if not source_stop_id or not destination_stop_id:
+
+            raise HTTPException(
+                status_code=400,
+                detail="Both source and destination stop IDs are required"
+            )
+
+        if source_stop_id == destination_stop_id:
+
+            raise HTTPException(
+                status_code=400,
+                detail="Source and destination cannot be the same"
+            )
+
+        source_stop = get_stop(source_stop_id)
+        destination_stop = get_stop(destination_stop_id)
+
+        if source_stop is None:
+
+            raise HTTPException(
+                status_code=404,
+                detail="Source stop not found"
+            )
+
+        if destination_stop is None:
+
+            raise HTTPException(
+                status_code=404,
+                detail="Destination stop not found"
+            )
+
+        source = source_stop["stop_name"]
+        destination = destination_stop["stop_name"]
+
+        recommendations = recommend_journeys(
+            source=source,
+            destination=destination,
+            source_stop_id=source_stop_id,
+            destination_stop_id=destination_stop_id
         )
 
-    if source.casefold() == destination.casefold():
-        raise HTTPException(
-            status_code=400,
-            detail="Source and destination cannot be the same"
+        search_mode = "stop_id"
+
+    # Backward-compatible name-based search
+
+    else:
+
+        if len(source) < 2 or len(destination) < 2:
+
+            raise HTTPException(
+                status_code=400,
+                detail="Enter valid source and destination"
+            )
+
+        if source.casefold() == destination.casefold():
+
+            raise HTTPException(
+                status_code=400,
+                detail="Source and destination cannot be the same"
+            )
+
+        recommendations = recommend_journeys(
+            source=source,
+            destination=destination
         )
 
-    recommendations = recommend_journeys(
-        source,
-        destination
-    )
+        search_mode = "stop_name"
 
     return {
+        "search_mode": search_mode,
         "source": source,
         "destination": destination,
+        "source_stop_id": source_stop_id or None,
+        "destination_stop_id": destination_stop_id or None,
         "total_recommendations": len(recommendations),
-        "returned_recommendations": len(
-            recommendations[:limit]
-        ),
+        "returned_recommendations": len(recommendations[:limit]),
         "recommendations": recommendations[:limit]
     }
 
@@ -371,3 +505,27 @@ async def route_shape(route_id: str):
 @app.get("/", include_in_schema=False)
 async def frontend():
     return FileResponse(STATIC_DIR / "index.html")
+
+
+@app.get("/api/v1/buses/{bus_id}/tracking")
+async def track_bus(bus_id: str):
+
+    bus = get_cached_bus(bus_id)
+
+    if bus is None:
+
+        raise HTTPException(
+            status_code=404,
+            detail="Bus not found"
+        )
+
+    return get_bus_tracking_details(bus)
+
+@app.get("/track/{bus_id}", include_in_schema=False)
+async def tracking_page(bus_id: str):
+
+    return FileResponse(
+        Path(__file__).resolve().parent
+        / "static"
+        / "tracking.html"
+    )

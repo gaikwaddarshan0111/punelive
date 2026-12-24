@@ -1,0 +1,708 @@
+
+:root {
+    --primary: #2563eb;
+    --success: #16a34a;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --background: #f1f5f9;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.tracking-app {
+    max-width: 600px;
+    min-height: 100dvh;
+    margin: 0 auto;
+}
+
+/* Header */
+
+.app-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    background: var(--primary);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px #00000015;
+}
+
+.brand {
+    flex: 1;
+}
+
+.brand h1 {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.brand span {
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+.back-button,
+.refresh-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 12px;
+    background: #ffffff20;
+    color: white;
+    text-decoration: none;
+    font-size: 25px;
+}
+
+/* Main content */
+
+#tracking-content {
+    padding: 16px;
+}
+
+.bus-card,
+.next-stop-card,
+.progress-card,
+.timeline-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 6px #00000005;
+}
+
+/* Bus information */
+
+.bus-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.route-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 68px;
+    height: 68px;
+    padding: 8px;
+    background: var(--primary);
+    color: white;
+    font-size: 28px;
+    font-weight: 800;
+    border-radius: 14px;
+}
+
+.bus-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.bus-information h2 {
+    font-size: 17px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.bus-information p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.gps-information {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.gps-status {
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #e2e8f0;
+    font-weight: 600;
+}
+
+.gps-status.live {
+    background: #dcfce7;
+    color: var(--success);
+}
+
+.gps-status.delayed {
+    background: #fef3c7;
+    color: var(--warning);
+}
+
+.gps-status.stale,
+.gps-status.invalid {
+    background: #fee2e2;
+    color: var(--danger);
+}
+
+/* Tracking warning */
+
+.tracking-warning {
+    padding: 14px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    font-size: 13px;
+}
+
+/* Next stop */
+
+.next-stop-card {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+.section-label {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.next-stop-card h2 {
+    font-size: 24px;
+    margin: 8px 0 18px;
+}
+
+.next-stop-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.detail-label {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.next-stop-details strong {
+    font-size: 18px;
+    color: var(--primary);
+}
+
+/* Journey progress */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.section-heading h2 {
+    font-size: 16px;
+}
+
+#progress-percentage {
+    color: var(--primary);
+    font-size: 20px;
+}
+
+.progress-track {
+    height: 9px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--success);
+    border-radius: 20px;
+    transition: width 0.8s ease;
+}
+
+.journey-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.journey-statistics span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.journey-statistics strong {
+    font-size: 16px;
+}
+
+/* Timeline legend */
+
+#total-stops {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.timeline-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-bottom: 16px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+.timeline-legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.legend-dot.crossed {
+    background: var(--success);
+}
+
+.legend-dot.current {
+    background: var(--primary);
+}
+
+.legend-dot.upcoming {
+    background: #cbd5e1;
+}
+
+/* Vertical stop timeline */
+
+.stop-timeline {
+    position: relative;
+}
+
+.stop-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 72px;
+    padding: 12px 0 12px 36px;
+}
+
+.stop-item::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #e2e8f0;
+}
+
+.stop-item:first-child::before {
+    top: 50%;
+}
+
+.stop-item:last-child::before {
+    bottom: 50%;
+}
+
+.stop-marker {
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    border: 3px solid #cbd5e1;
+    border-radius: 50%;
+    background: white;
+    z-index: 1;
+}
+
+.stop-item.crossed::before {
+    background: var(--success);
+}
+
+.stop-item.crossed .stop-marker {
+    background: var(--success);
+    border-color: var(--success);
+}
+
+.stop-item.next .stop-marker,
+.stop-item.at_stop .stop-marker {
+    background: var(--primary);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 5px #dbeafe;
+}
+
+.stop-item.next,
+.stop-item.at_stop {
+    background: #eff6ff;
+    border-radius: 10px;
+    padding-right: 10px;
+}
+
+.stop-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.stop-name {
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.stop-meta {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.stop-eta {
+    font-size: 12px;
+    font-weight: 600;
+    text-align: right;
+    color: var(--primary);
+}
+
+.stop-item.crossed .stop-eta {
+    color: var(--success);
+}
+
+.stop-item.unknown .stop-marker {
+    border-style: dashed;
+}
+
+/* Bus position indicator */
+
+.bus-position-indicator {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 8px;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.bus-position-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+}
+
+/* Loading state */
+
+.loading-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    padding: 24px;
+    gap: 20px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.spinner {
+    width: 42px;
+    height: 42px;
+    border: 4px solid #dbeafe;
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Error state */
+
+.error-state {
+    text-align: center;
+    padding: 50px 24px;
+}
+
+.error-state h2 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.error-state p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+#retry-button {
+    padding: 12px 24px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* Footer */
+
+.tracking-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 12px 8px 24px;
+}
+
+.tracking-footer p {
+    margin-bottom: 6px;
+}
+
+/* Small mobile devices */
+
+@media (max-width: 380px) {
+
+    #tracking-content {
+        padding: 10px;
+    }
+
+    .bus-card,
+    .next-stop-card,
+    .progress-card,
+    .timeline-card {
+        padding: 14px;
+    }
+
+    .route-number {
+        min-width: 58px;
+        height: 58px;
+        font-size: 24px;
+    }
+
+    .journey-statistics strong {
+        font-size: 14px;
+    }
+
+    .next-stop-card h2 {
+        font-size: 21px;
+    }
+}
+
+/* Desktop */
+
+@media (min-width: 768px) {
+
+    .tracking-app {
+        background: #f8fafc;
+        box-shadow: 0 0 30px #00000008;
+    }
+
+    #tracking-content {
+        padding: 24px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .spinner {
+        animation: none;
+    }
+
+    .progress-fill {
+        transition: none;
+    }
+}
+
+
+/* Current stop indicator */
+
+.stop-item.at_stop .stop-marker {
+    width: 26px;
+    height: 26px;
+    left: -1px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stop-item.at_stop .stop-marker::after {
+    content: "🚌";
+    font-size: 15px;
+}
+
+.stop-item.at_stop .stop-name,
+.stop-item.next .stop-name {
+    color: var(--primary);
+}
+
+.stop-item.crossed .stop-name {
+    color: var(--muted);
+}
+
+.stop-item.unknown .stop-eta {
+    color: var(--muted);
+}
+
+.stop-eta {
+    max-width: 90px;
+    overflow-wrap: anywhere;
+}
+
+/* Proportional bus positioning */
+
+.bus-movement-segment {
+    position: relative;
+    height: 140px;
+    margin: 0;
+}
+
+.bus-movement-track {
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #cbd5e1;
+}
+
+.moving-bus-marker {
+    position: absolute;
+    left: -5px;
+    width: 33px;
+    height: 33px;
+    transform: translateY(-50%);
+    background: var(--primary);
+    color: white;
+    border: 3px solid white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    box-shadow: 0 0 0 4px #dbeafe;
+    z-index: 5;
+}
+
+.moving-bus-information {
+    position: absolute;
+    left: 42px;
+    right: 8px;
+    transform: translateY(-50%);
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #eff6ff;
+    color: var(--primary);
+}
+
+.moving-bus-information strong {
+    display: block;
+    font-size: 12px;
+}
+
+.moving-bus-information span {
+    display: block;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+
+/* Simulation mode warning */
+
+.simulation-warning {
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-left: 4px solid #d97706;
+    border-radius: 10px;
+    color: #92400e;
+}
+
+.simulation-warning strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.simulation-warning p {
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.simulation-warning[hidden] {
+    display: none;
+}
+
+/* Simulated GPS status */
+
+.gps-status.simulated {
+    background: #fef3c7;
+    color: #92400e;
+}

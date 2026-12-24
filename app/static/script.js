@@ -386,7 +386,7 @@ async function searchRoutes() {
 
     if (searchButton.disabled) {
     return;
-    } 
+    }
 
     const busNumber = busNumberInput.value.trim().toUpperCase();
 
@@ -667,11 +667,31 @@ async function searchJourneys() {
 
     try {
 
-        const params = new URLSearchParams({
-            source: source,
-            destination: destination,
-            limit: "10"
-        });
+
+const sourceStopId = document.getElementById(
+    "journey-source"
+).dataset.stopId;
+
+const destinationStopId = document.getElementById(
+    "journey-destination"
+).dataset.stopId;
+
+if (!sourceStopId || !destinationStopId) {
+    alert("Please select both stops from the suggestions.");
+    return;
+}
+
+const params = new URLSearchParams({
+    source_stop_id: sourceStopId,
+    destination_stop_id: destinationStopId,
+    limit: "10"
+});
+
+console.log("Journey search parameters:", {
+    source_stop_id: sourceStopId,
+    destination_stop_id: destinationStopId
+});
+
 
         const response = await fetch(
             `/api/v1/journeys/recommend?${params}`,

@@ -64,9 +64,27 @@ def find_direct_routes(source: str, destination: str):
     return results
 
 
-def find_live_journeys(source: str, destination: str):
 
-    journeys = find_direct_routes(source, destination)
+def find_live_journeys(
+    source: str = "",
+    destination: str = "",
+    source_stop_id: str | None = None,
+    destination_stop_id: str | None = None
+):
+
+    if source_stop_id and destination_stop_id:
+
+        journeys = find_direct_routes_by_stop_ids(
+            source_stop_id,
+            destination_stop_id
+        )
+
+    else:
+
+        journeys = find_direct_routes(
+            source,
+            destination
+        )
 
     buses = get_cached_buses()
 
@@ -80,13 +98,17 @@ def find_live_journeys(source: str, destination: str):
         if bus.tracking_status not in ("live", "delayed"):
             continue
 
-        active_buses.setdefault(bus.route_id, []).append(bus)
+        active_buses.setdefault(
+            bus.route_id,
+            []
+        ).append(bus)
 
     for journey in journeys:
 
-        route_id = journey["route_id"]
-
-        matching_buses = active_buses.get(route_id, [])
+        matching_buses = active_buses.get(
+            journey["route_id"],
+            []
+        )
 
         journey["active_buses"] = len(matching_buses)
 
@@ -94,9 +116,20 @@ def find_live_journeys(source: str, destination: str):
 
     return journeys
 
-def recommend_journeys(source: str, destination: str):
 
-    journeys = find_live_journeys(source, destination)
+def recommend_journeys(
+    source: str = "",
+    destination: str = "",
+    source_stop_id: str | None = None,
+    destination_stop_id: str | None = None
+):
+
+    journeys = find_live_journeys(
+        source=source,
+        destination=destination,
+        source_stop_id=source_stop_id,
+        destination_stop_id=destination_stop_id
+    )
 
     recommendations = []
     seen = set()
@@ -214,3 +247,51 @@ def recommend_journeys(source: str, destination: str):
     )
 
     return recommendations
+
+def find_direct_routes_by_stop_ids(
+        source_stop_id: str,
+        destination_stop_id: str
+):
+
+    results = []
+
+    for route_id, route in routes_cache.items():
+
+        stops = get_route_stops(route_id)
+
+        source_matches = [
+            stop for stop in stops
+            if stop["stop_id"] == source_stop_id
+        ]
+
+        destination_matches = [
+            stop for stop in stops
+            if stop["stop_id"] == destination_stop_id
+        ]
+
+        for source_stop in source_matches:
+
+            for destination_stop in destination_matches:
+
+                source_sequence = source_stop["stop_sequence"]
+                destination_sequence = destination_stop["stop_sequence"]
+
+                if source_sequence >= destination_sequence:
+                    continue
+
+                results.append({
+                    "route_id": route_id,
+                    "route_number": route["route_number"],
+                    "route_name": route["route_name"],
+                    "boarding_stop": source_stop,
+                    "destination_stop": destination_stop,
+                    "stops_between": (
+                        destination_sequence - source_sequence - 1
+                    )
+                })
+
+    results.sort(
+        key=lambda route: route["stops_between"]
+    )
+
+    return results
